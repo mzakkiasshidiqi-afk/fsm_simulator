@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSM Simulator | Teori Bahasa dan Otomata</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <div>
+                <h1>FSM Simulator</h1>
+                <p>Finite State Machine Visualizer</p>
+            </div>
+        </div>
+
+        <div class="navbar-info">
+            <span class="status-dot"></span>
+            Interactive Simulator
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+            <div>
+                <span class="eyebrow">THEORY OF AUTOMATA</span>
+                <h2>Finite State Machine Simulator</h2>
+                <p>Buat, visualisasikan, dan uji mesin DFA maupun NFA secara interaktif.</p>
+            </div>
+
+            <div class="machine-badge">
+                <span>●</span> Ready to simulate
+            </div>
+        </section>
+
+        <!-- Machine Definition -->
+        <section class="definition-card card">
+            <div class="section-heading">
+                <div>
+                    <h3>01. Machine Definition</h3>
+                    <p>Masukkan definisi formal mesin hingga fungsi transisinya.</p>
+                </div>
+                <span class="section-icon">⌘</span>
+            </div>
+
+            <div class="definition-grid">
+
+                <div class="form-group">
+                    <label for="machineType">Machine Type</label>
+                    <select id="machineType">
+                        <option value="DFA">DFA (Deterministic Finite Automaton)</option>
+                        <option value="NFA">NFA (Nondeterministic Finite Automaton)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="states">States (Q)</label>
+                    <input type="text" id="states" placeholder="q0, q1, q2">
+                </div>
+
+                <div class="form-group">
+                    <label for="alphabet">Alphabet (Σ)</label>
+                    <input type="text" id="alphabet" placeholder="a, b">
+                </div>
+
+                <div class="form-group">
+                    <label for="startState">Initial State (q0)</label>
+                    <input type="text" id="startState" placeholder="q0">
+                </div>
+
+                <div class="form-group">
+                    <label for="finalStates">Final States (F)</label>
+                    <input type="text" id="finalStates" placeholder="q2">
+                </div>
+
+            </div>
+
+            <div class="form-group transition-group">
+                <label for="transitions">Transition Function (δ)</label>
+                <textarea id="transitions" rows="5" placeholder="Masukkan satu transisi per baris:
+q0,a,q1
+q1,b,q2"></textarea>
+                <small>Format: state_asal, simbol_input, state_tujuan</small>
+            </div>
+
+            <div class="definition-actions">
+                <button class="btn btn-primary" id="buildMachine">
+                    ↗ Build Machine
+                </button>
+
+                <button class="btn btn-secondary" id="loadExample">
+                    Load Example
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Workspace -->
+        <section class="workspace-grid">
+
+            <!-- Graph Visualization -->
+            <div class="card graph-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>02. State Diagram</h3>
+                        <p>Visualisasi grafis finite state machine.</p>
+                    </div>
+                    <span class="live-indicator">
+                        <span></span> LIVE
+                    </span>
+                </div>
+
+                <div class="graph-container" id="graphContainer">
+                    <div class="empty-state" id="emptyGraph">
+                        <div class="empty-icon">◎</div>
+                        <h4>No Machine Loaded</h4>
+                        <p>Masukkan definisi mesin, kemudian klik Build Machine untuk menampilkan diagram.</p>
+                    </div>
+
+                    <svg id="fsmGraph" width="100%" height="100%"
+                         viewBox="0 0 800 450"
+                         xmlns="http://www.w3.org/2000/svg">
+                    </svg>
+                </div>
+
+                <div class="graph-legend">
+                    <div><span class="legend-circle"></span> Normal State</div>
+                    <div><span class="legend-circle final"></span> Final State</div>
+                    <div><span class="legend-circle active"></span> Active State</div>
+                </div>
+            </div>
+
+            <!-- Simulator Panel -->
+            <div class="card simulator-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>03. String Simulator</h3>
+                        <p>Uji mesin menggunakan input string.</p>
+                    </div>
+                    <span class="section-icon">⌁</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="inputString">Input String (w)</label>
+                    <input type="text" id="inputString"
+                           placeholder="Contoh: aabb">
+                </div>
+
+                <div class="simulation-actions">
+                    <button class="btn btn-primary" id="startSimulation">
+                        ▶ Start / Reset
+                    </button>
+
+                    <button class="btn btn-secondary" id="runAll">
+                        » Run All
+                    </button>
+                </div>
+
+                <div class="step-actions">
+                    <button class="btn btn-outline" id="stepBackward">
+                        ← Backward
+                    </button>
+
+                    <button class="btn btn-outline" id="stepForward">
+                        Forward →
+                    </button>
+                </div>
+
+                <div class="simulation-progress">
+                    <div class="progress-heading">
+                        <span>Simulation Progress</span>
+                        <strong id="progressText">0 / 0</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <div class="current-status">
+                    <span>Current State</span>
+                    <strong id="currentState">—</strong>
+                </div>
+
+                <div class="result-box" id="resultBox">
+                    <span class="result-icon">◉</span>
+                    <div>
+                        <strong id="resultText">Waiting for Input</strong>
+                        <p id="resultDescription">Jalankan simulasi untuk melihat hasilnya.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Simulation Trace -->
+        <section class="card trace-card">
+            <div class="section-heading">
+                <div>
+                    <h3>04. Execution Trace</h3>
+                    <p>Riwayat perpindahan state selama simulasi.</p>
+                </div>
+            </div>
+
+            <div class="trace-container" id="traceContainer">
+                <p class="trace-empty">Belum ada aktivitas simulasi.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>FSM Simulator © 2026 | Teori Bahasa dan Otomata</p>
+        <p>Built for Learning Automata Theory</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
